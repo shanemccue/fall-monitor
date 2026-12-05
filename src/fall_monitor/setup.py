@@ -24,6 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+		'image_source_node = fall_monitor.image_source_node:main',
+		'pose_node = fall_monitor.pose_node:main',
         ],
     },
 )

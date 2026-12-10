@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
 		'image_source_node = fall_monitor.image_source_node:main',
 		'pose_node = fall_monitor.pose_node:main',
+		'fall_detector_node = fall_monitor.fall_detector_node:main',
         ],
     },
 )

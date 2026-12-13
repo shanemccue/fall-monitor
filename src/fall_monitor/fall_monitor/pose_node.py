@@ -1,11 +1,12 @@
 import time
+
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
-from std_msgs.msg import Float32MultiArray
+from std_msgs.msg import Float64MultiArray
 from cv_bridge import CvBridge
 from ultralytics import YOLO
-# YOLO-Pose, with latency measurement built-in
+
 
 class PoseNode(Node):
     def __init__(self):
@@ -13,7 +14,7 @@ class PoseNode(Node):
         self.bridge = CvBridge()
         self.model = YOLO('yolo11n-pose.pt')
         self.create_subscription(Image, '/camera/image_raw', self.on_image, 1)
-        self.kp_pub = self.create_publisher(Float32MultiArray, '/patient/keypoints', 10)
+        self.kp_pub = self.create_publisher(Float64MultiArray, '/patient/keypoints', 10)
         self.img_pub = self.create_publisher(Image, '/patient/annotated', 10)
 
     def on_image(self, msg):
@@ -22,17 +23,20 @@ class PoseNode(Node):
         result = self.model(frame, device='cpu', verbose=False)[0]
         latency_ms = (time.perf_counter() - t0) * 1000
 
-        out = Float32MultiArray()
+        # data = [video_time, x0, y0, c0, ..., x16, y16, c16]; just [video_time] if no person
+        video_t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        data = [video_t]
         if result.keypoints is not None and len(result.keypoints) > 0:
-            # first detected person: 17 keypoints x (x, y, confidence)
-            kp = result.keypoints.data[0].cpu().numpy().flatten().tolist()
-            out.data = kp
+            data += result.keypoints.data[0].cpu().numpy().flatten().tolist()
+        out = Float64MultiArray()
+        out.data = data
         self.kp_pub.publish(out)
 
         annotated = self.bridge.cv2_to_imgmsg(result.plot(), 'bgr8')
         annotated.header = msg.header
         self.img_pub.publish(annotated)
-        self.get_logger().info(f'latency {latency_ms:.0f} ms, people: {len(result.boxes)}')
+        self.get_logger().info(f't={video_t:.2f}s latency {latency_ms:.0f} ms, '
+                               f'people: {len(result.boxes)}')
 
 
 def main():

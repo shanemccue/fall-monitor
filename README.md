@@ -1,6 +1,10 @@
 # Patient Fall Detection Robot
 
-Joshua Nazareth, Shane McCue, Raven Gao
+Joshua Nazareth, 5956881, nazar110@umn.edu
+
+Shane McCue, 
+
+Raven Gao
 
 The robot uses OpenCV to detect a fall in Gazebo and stops about 1 m from the person.
 

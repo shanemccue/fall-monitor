@@ -7,17 +7,21 @@ The robot uses OpenCV to detect a fall in Gazebo and stops about 1 m from the pe
 Run in both terminals inside csci4551_ws:
 
 source /opt/ros/jazzy/setup.bash
+
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 
 
 ## Terminal 1 - Start Simulation
 
 colcon build
+
 source install/setup.bash
+
 ros2 launch fall_robot simulation.launch.py
 
 
 ## Terminal 2 - Trigger Fall
 
 source install/setup.bash
+
 ros2 run fall_robot fall_node

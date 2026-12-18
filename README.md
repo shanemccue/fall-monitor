@@ -2,7 +2,7 @@
 
 Joshua Nazareth, 5956881, nazar110@umn.edu
 
-Shane McCue, 
+Shane McCue, 5871097, mccue057@umn.edu
 
 Raven Gao
 

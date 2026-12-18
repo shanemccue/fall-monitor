@@ -8,7 +8,7 @@ Run in both terminals inside csci4551_ws:
 
 source /opt/ros/jazzy/setup.bash
 
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp (this line was only needed when running in wsl o0n my laptop should not be needed for native Linux.)
 
 
 ## Terminal 1 - Start Simulation

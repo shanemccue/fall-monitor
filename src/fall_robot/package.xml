@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+
 <package format="3">
   <name>fall_robot</name>
   <version>1.0.0</version>
@@ -6,7 +6,7 @@
   <maintainer email="nazar110@umn.edu">Joshua Nazareth</maintainer>
   <author>Shane McCue</author>
   <author>Raven Gao</author>
-  <license>All rights reserved</license>
+
 
   <buildtool_depend>ament_python</buildtool_depend>
 
